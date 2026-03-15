@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+---
+
+<BaseLayout title="home">
+  <!-- Hero -->
+  <section class="min-h-[55vh] flex flex-col justify-center border-b border-terminal-border pb-16 mb-16">
+    <p class="text-terminal-muted text-sm mb-4">$ whoami</p>
+    <h1 class="text-3xl sm:text-4xl font-semibold text-terminal-text mb-2 leading-tight">
+      hi, i'm <span class="text-terminal-green">denys</span>
+      <span class="inline-block w-[3px] h-8 bg-terminal-green align-middle ml-1 animate-blink" />
+    </h1>
+    <p class="text-terminal-muted text-lg mb-6">
+      Java backend engineer · fintech &amp; payments
+    </p>
+    <p class="max-w-xl text-terminal-text text-sm leading-relaxed mb-8">
+      Java lead. Fintech survivor. Recovering perfectionist.
+      I've spent 9 years making sure financial systems don't do embarrassing things with other people's money — clearing houses, compliance platforms, internet banking. If a transaction touched something regulated, I've probably debugged something near it.
+      These days I'm also running experiments on AI — treating it less like magic and more like a new distributed system that occasionally hallucinates its logs.
+    </p>
+    <div class="flex gap-4 text-sm">
+      <a
+        href="/about"
+        class="px-4 py-2 rounded border border-terminal-green text-terminal-green hover:bg-terminal-green hover:text-terminal-bg transition-colors"
+      >
+        about me
+      </a>
+    </div>
+  </section>
+
+</BaseLayout>

@@ -1,0 +1,144 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import TimelineItem from '@components/TimelineItem.astro';
+import SkillGroup from '@components/SkillGroup.astro';
+
+const experience = [
+  {
+    role: 'Software Engineering Team Lead',
+    company: 'EPAM Systems · McKesson',
+    period: 'Oct 2024 – Present',
+    bullets: [
+      'Healthcare supply chain platform serving hospitals and healthcare providers across North America.',
+      'Dual-track delivery: feature development on a legacy Hybris e-commerce core alongside a new Spring Boot microservices layer being built in parallel.',
+    ],
+  },
+  {
+    role: 'Technical Lead',
+    company: 'EPAM Systems · IHS Markit / OSTTRA',
+    period: 'Mar 2021 – Sep 2024',
+    bullets: [
+      'TClear — a post-trade clearing system for Tokyo Financial Exchange (TFX), Japan\'s primary financial derivatives exchange.',
+      'Covered the full post-trade lifecycle: FIX protocol trade ingestion, real-time position calculations, collateral management, and EOD operations. Processing ~680K FX contracts daily.',
+    ],
+  },
+  {
+    role: 'Senior Software Engineer',
+    company: 'EPAM Systems · LSEG',
+    period: 'Dec 2019 – Mar 2021',
+    bullets: [
+      'World-Check One — a KYC/AML risk intelligence platform used by global financial institutions for client screening and regulatory compliance.',
+      'Worked on the Universal Beneficial Ownership (UBO) module and later built a greenfield AWS-native ETL pipeline to migrate large entity databases into a unified format for downstream compliance systems.',
+    ],
+  },
+  {
+    role: 'Software Engineer',
+    company: 'UKRSIBBANK · BNP Paribas Group',
+    period: 'Apr 2017 – Dec 2019',
+    bullets: [
+      'Internet banking platform for business clients at a BNP Paribas subsidiary — covering SWIFT-based payments, salary disbursements, and import/export transactions for legal entities.',
+    ],
+  },
+];
+
+const skillGroups = [
+  {
+    category: 'Programming & Frameworks',
+    skills: ['Java 21', 'Spring Boot', 'Spring MVC', 'Spring Data', 'Spring Security', 'JPA', 'Maven', 'Gradle', 'JUnit', 'Cucumber', 'Serenity BDD'],
+  },
+  {
+    category: 'Cloud & DevOps',
+    skills: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'Helm', 'Istio', 'Jenkins', 'GitLab CI', 'GitHub Actions'],
+  },
+  {
+    category: 'Streaming & Messaging',
+    skills: ['Kafka', 'ActiveMQ', 'RabbitMQ', 'Amazon Kinesis', 'gRPC'],
+  },
+  {
+    category: 'Observability',
+    skills: ['ELK Stack', 'Splunk', 'Datadog', 'Dynatrace', 'Prometheus', 'Grafana', 'Micrometer', 'JProfiler', 'AWS X-Ray', 'SonarQube'],
+  },
+  {
+    category: 'Databases & Persistence',
+    skills: ['Oracle', 'PostgreSQL', 'DynamoDB', 'MongoDB', 'Hibernate', 'Redis', 'Liquibase'],
+  },
+  {
+    category: 'Standards & Protocols',
+    skills: ['FIX Protocol', 'SWIFT', 'ISO 20022', 'REST', 'OpenAPI', 'Protocol Buffers', 'PCI DSS'],
+  },
+];
+---
+
+<BaseLayout title="about" description="Resume and background of a Java backend engineer specialising in fintech.">
+  <div class="space-y-16">
+
+    <!-- Intro -->
+    <section class="flex flex-col sm:flex-row gap-8 items-start border-b border-terminal-border pb-12">
+      <!-- Avatar placeholder -->
+      <div class="shrink-0 w-24 h-24 rounded border border-terminal-border bg-terminal-surface flex items-center justify-center text-3xl text-terminal-green">
+        &gt;_
+      </div>
+      <div>
+        <h1 class="text-2xl font-semibold text-terminal-text mb-1">Denys Vakhovych</h1>
+        <p class="text-terminal-green text-sm mb-4">Java Tech Lead · Fintech &amp; Payments</p>
+        <p class="text-sm text-terminal-muted leading-relaxed max-w-lg">
+          Hands-on Tech Lead with 9 years building financial systems — post-trade clearing,
+          KYC/AML compliance, and retail banking. Regulated environments, distributed systems,
+          high correctness requirements.
+        </p>
+        <a
+          href="#"
+          class="inline-block mt-4 text-xs px-3 py-1.5 rounded border border-terminal-border text-terminal-muted hover:border-terminal-green hover:text-terminal-green transition-colors"
+        >
+          ↓ download CV (pdf)
+        </a>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section>
+      <h2 class="text-xs text-terminal-muted uppercase tracking-widest mb-8">
+        # experience
+      </h2>
+      <div class="space-y-10">
+        {experience.map((item) => (
+          <TimelineItem {...item} />
+        ))}
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section>
+      <h2 class="text-xs text-terminal-muted uppercase tracking-widest mb-8">
+        # skills
+      </h2>
+      <div class="space-y-6">
+        {skillGroups.map((group) => (
+          <SkillGroup {...group} />
+        ))}
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="border-t border-terminal-border pt-12">
+      <h2 class="text-xs text-terminal-muted uppercase tracking-widest mb-6">
+        # education
+      </h2>
+      <div class="space-y-6">
+        <div class="pl-6 border-l border-terminal-border relative">
+          <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-terminal-green ring-2 ring-terminal-bg" />
+          <p class="font-semibold text-terminal-text">Master's Degree in Software Engineering</p>
+          <p class="text-sm text-terminal-green">Igor Sikorsky Kyiv Polytechnic Institute</p>
+          <p class="text-xs text-terminal-muted mt-1">2018 – 2020</p>
+        </div>
+        <div class="pl-6 border-l border-terminal-border relative">
+          <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-terminal-green ring-2 ring-terminal-bg" />
+          <p class="font-semibold text-terminal-text">Bachelor's Degree in Computer Science</p>
+          <p class="text-sm text-terminal-green">Igor Sikorsky Kyiv Polytechnic Institute</p>
+          <p class="text-xs text-terminal-muted mt-1">2014 – 2018</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>

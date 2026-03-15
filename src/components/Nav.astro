@@ -1,0 +1,46 @@
+---
+const links = [
+  { href: '/',         label: 'home'     },
+  { href: '/about',    label: 'about'    },
+  // { href: '/projects', label: 'projects' },
+  // { href: '/blog',     label: 'blog'     },
+  { href: '/lab',      label: 'lab'      },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="sticky top-0 z-50 bg-terminal-bg/90 backdrop-blur border-b border-terminal-border">
+  <nav class="max-w-4xl mx-auto px-4 h-12 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="text-terminal-green font-semibold tracking-tight hover:opacity-80 transition-opacity">
+      [~] forge
+    </a>
+
+    <!-- Links -->
+    <ul class="flex items-center gap-6 text-sm">
+      {links.map(({ href, label }) => {
+        const isActive =
+          href === '/'
+            ? currentPath === '/'
+            : currentPath === href || currentPath.startsWith(href + '/');
+
+        return (
+          <li>
+            <a
+              href={href}
+              class={[
+                'transition-colors',
+                isActive
+                  ? 'text-terminal-green'
+                  : 'text-terminal-muted hover:text-terminal-text',
+              ].join(' ')}
+            >
+              {label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+</header>

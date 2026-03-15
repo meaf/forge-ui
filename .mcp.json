@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pdf-reader": {
+      "command": "cmd",
+      "args": ["/c", "npx", "@fabriqa.ai/pdf-reader-mcp@latest"]
+    }
+  }
+}

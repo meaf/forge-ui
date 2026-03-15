@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ProjectCard from '@components/ProjectCard.astro';
+
+const projects = [
+  {
+    title: 'forge-gateway',
+    description:
+      'REST API gateway serving as the backend for this portfolio\'s lab demos. Handles JWT auth, order routing, and health checks.',
+    tags: ['Java 21', 'Spring Boot 3', 'PostgreSQL', 'JWT'],
+    githubUrl: 'https://github.com',
+  },
+  {
+    title: 'order-matching-engine',
+    description:
+      'In-memory limit order book with price-time priority matching. Single-threaded, lock-free design using LMAX Disruptor.',
+    tags: ['Java', 'LMAX Disruptor', 'FIX Protocol', 'JMH'],
+    githubUrl: 'https://github.com',
+  },
+  {
+    title: 'iso8583-parser',
+    description:
+      'Zero-dependency library for parsing and building ISO 8583 messages. Supports BCD, ASCII, and EBCDIC encodings.',
+    tags: ['Java', 'ISO 8583', 'Binary protocols'],
+    githubUrl: 'https://github.com',
+  },
+  {
+    title: 'payment-reconciliation-batch',
+    description:
+      'Spring Batch application for reconciling card transaction files against ledger entries. Handles SEPA and Faster Payments formats.',
+    tags: ['Java', 'Spring Batch', 'SEPA', 'PostgreSQL'],
+    githubUrl: 'https://github.com',
+  },
+  {
+    title: 'kafka-outbox-relay',
+    description:
+      'Transactional outbox pattern implementation for reliable event publishing from PostgreSQL to Kafka without dual-write.',
+    tags: ['Java', 'Kafka', 'PostgreSQL', 'Debezium'],
+    githubUrl: 'https://github.com',
+  },
+  {
+    title: 'forge-ui',
+    description:
+      'This site. Static Astro + Tailwind portfolio with a terminal aesthetic. No React — vanilla JS islands for interactivity.',
+    tags: ['Astro', 'TypeScript', 'Tailwind CSS'],
+    githubUrl: 'https://github.com',
+  },
+];
+---
+
+<BaseLayout title="projects" description="Portfolio of backend engineering projects — fintech, payments, Java.">
+  <div>
+    <h1 class="text-xs text-terminal-muted uppercase tracking-widest mb-8">
+      # projects
+    </h1>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {projects.map((project) => (
+        <ProjectCard {...project} />
+      ))}
+    </div>
+  </div>
+</BaseLayout>

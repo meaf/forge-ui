@@ -1,0 +1,55 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  tags: string[];
+}
+
+const { title, description, pubDate, tags } = Astro.props;
+
+const formattedDate = pubDate.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="max-w-2xl mx-auto">
+    <!-- Post header -->
+    <header class="mb-10 border-b border-terminal-border pb-8">
+      <a href="/blog" class="text-terminal-muted text-sm hover:text-terminal-green transition-colors">
+        ← back to blog
+      </a>
+      <h1 class="mt-4 text-2xl font-semibold text-terminal-text leading-snug">
+        {title}
+      </h1>
+      <p class="mt-2 text-terminal-muted text-sm">{description}</p>
+      <div class="mt-4 flex flex-wrap items-center gap-3 text-sm">
+        <time datetime={pubDate.toISOString()} class="text-terminal-muted">
+          {formattedDate}
+        </time>
+        <span class="text-terminal-border">|</span>
+        {tags.map((tag) => (
+          <span class="text-terminal-green text-xs">#{tag}</span>
+        ))}
+      </div>
+    </header>
+
+    <!-- Markdown content -->
+    <div class="prose prose-invert prose-sm max-w-none
+                prose-headings:font-mono prose-headings:font-semibold prose-headings:text-terminal-text
+                prose-p:text-terminal-text prose-p:leading-relaxed
+                prose-a:text-terminal-green prose-a:no-underline hover:prose-a:underline
+                prose-code:text-terminal-green prose-code:bg-terminal-surface prose-code:px-1 prose-code:rounded prose-code:text-sm
+                prose-pre:bg-terminal-surface prose-pre:border prose-pre:border-terminal-border
+                prose-strong:text-terminal-text
+                prose-li:text-terminal-text
+                prose-hr:border-terminal-border">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Astro generated
+.astro/
+
+# Environment
+.env
+.env.local
+
+# Editor
+.idea
+
+# Claude Code
+.claude/settings.local.json
+
+# Assets not for version control
+*.pdf

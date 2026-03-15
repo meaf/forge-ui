@@ -1,0 +1,195 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="lab"
+  description="Interactive demos powered by forge-gateway — order matching, payment flows, and more."
+>
+  <div class="space-y-10">
+    <div>
+      <h1 class="text-xs text-terminal-muted uppercase tracking-widest mb-2">
+        # lab
+      </h1>
+      <p class="text-sm text-terminal-muted max-w-lg">
+        Live demos backed by{' '}
+        <span class="text-terminal-green">forge-gateway</span>. Connect below to
+        unlock interactive experiments.
+      </p>
+    </div>
+
+    <!-- Connection panel -->
+    <section
+      class="p-6 rounded border border-terminal-border bg-terminal-surface max-w-sm space-y-4"
+      id="connection-panel"
+    >
+      <div class="flex items-center justify-between mb-1">
+        <h2 class="text-sm font-semibold text-terminal-text">gateway connection</h2>
+        <span
+          id="status-badge"
+          class="text-xs px-2 py-0.5 rounded border border-terminal-border text-terminal-muted"
+        >
+          disconnected
+        </span>
+      </div>
+
+      <form id="login-form" class="space-y-3" novalidate>
+        <div class="space-y-1">
+          <label for="username" class="text-xs text-terminal-muted">username</label>
+          <input
+            id="username"
+            type="text"
+            autocomplete="username"
+            class="w-full bg-terminal-bg border border-terminal-border rounded px-3 py-2 text-sm text-terminal-text placeholder-terminal-border focus:outline-none focus:border-terminal-green transition-colors"
+            placeholder="admin"
+          />
+        </div>
+        <div class="space-y-1">
+          <label for="password" class="text-xs text-terminal-muted">password</label>
+          <input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            class="w-full bg-terminal-bg border border-terminal-border rounded px-3 py-2 text-sm text-terminal-text placeholder-terminal-border focus:outline-none focus:border-terminal-green transition-colors"
+            placeholder="••••••••"
+          />
+        </div>
+        <button
+          type="submit"
+          id="connect-btn"
+          class="w-full py-2 rounded border border-terminal-green text-terminal-green text-sm hover:bg-terminal-green hover:text-terminal-bg transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          connect
+        </button>
+        <p id="error-msg" class="text-xs text-terminal-red hidden"></p>
+      </form>
+
+      <!-- Post-login view (hidden initially) -->
+      <div id="connected-view" class="hidden space-y-3">
+        <div class="flex items-center gap-2 text-sm">
+          <span class="w-2 h-2 rounded-full bg-terminal-green inline-block"></span>
+          <span class="text-terminal-green">connected to forge-gateway</span>
+        </div>
+        <p id="health-status" class="text-xs text-terminal-muted font-mono"></p>
+        <button
+          id="disconnect-btn"
+          class="text-xs text-terminal-muted hover:text-terminal-red transition-colors"
+        >
+          disconnect
+        </button>
+      </div>
+    </section>
+
+    <!-- Demo cards -->
+    <section>
+      <h2 class="text-xs text-terminal-muted uppercase tracking-widest mb-4">
+        # demos
+      </h2>
+      <div class="grid sm:grid-cols-2 gap-4 max-w-2xl" id="demo-grid">
+
+        <!-- Order Matching Engine card -->
+        <div class="p-5 rounded border border-terminal-border bg-terminal-surface space-y-3 demo-card opacity-40 pointer-events-none">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-semibold text-terminal-text text-sm">Order Matching Engine</h3>
+            <span class="text-xs text-terminal-muted border border-terminal-border rounded px-1.5 py-0.5">
+              stub
+            </span>
+          </div>
+          <p class="text-xs text-terminal-muted leading-relaxed">
+            Submit limit orders and watch the order book update in real time.
+            Powered by a price-time priority matching algorithm running on
+            forge-gateway.
+          </p>
+          <ul class="flex flex-wrap gap-2">
+            {['Java', 'LMAX Disruptor', 'WebSocket'].map((tag) => (
+              <li class="text-xs px-2 py-0.5 rounded bg-terminal-raised border border-terminal-border text-terminal-muted">
+                {tag}
+              </li>
+            ))}
+          </ul>
+          <button disabled class="text-xs text-terminal-muted">
+            connect to enable →
+          </button>
+        </div>
+
+        <!-- Placeholder for future demo -->
+        <div class="p-5 rounded border border-dashed border-terminal-border bg-terminal-bg/30 flex flex-col items-center justify-center gap-2 min-h-[140px]">
+          <span class="text-terminal-border text-2xl">+</span>
+          <p class="text-xs text-terminal-border text-center">more demos coming</p>
+        </div>
+
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  // ---------------------------------------------------------------------------
+  // Lab page — vanilla JS island
+  // Imports from api.ts via ESM (Astro bundles this client-side).
+  // ---------------------------------------------------------------------------
+  import { login, getHealth, clearToken } from '../lib/api';
+
+  const loginForm      = document.getElementById('login-form')      as HTMLFormElement;
+  const connectBtn     = document.getElementById('connect-btn')      as HTMLButtonElement;
+  const disconnectBtn  = document.getElementById('disconnect-btn')   as HTMLButtonElement;
+  const statusBadge    = document.getElementById('status-badge')     as HTMLSpanElement;
+  const errorMsg       = document.getElementById('error-msg')        as HTMLParagraphElement;
+  const connectedView  = document.getElementById('connected-view')   as HTMLDivElement;
+  const healthStatus   = document.getElementById('health-status')    as HTMLParagraphElement;
+  const demoCards      = document.querySelectorAll<HTMLElement>('.demo-card');
+
+  function setConnected(health: string) {
+    loginForm.classList.add('hidden');
+    connectedView.classList.remove('hidden');
+    healthStatus.textContent = `GET /health → ${health}`;
+    statusBadge.textContent = 'connected';
+    statusBadge.className =
+      'text-xs px-2 py-0.5 rounded border border-terminal-green text-terminal-green';
+    demoCards.forEach((card) => {
+      card.classList.remove('opacity-40', 'pointer-events-none');
+    });
+  }
+
+  function setDisconnected() {
+    clearToken();
+    loginForm.classList.remove('hidden');
+    connectedView.classList.add('hidden');
+    statusBadge.textContent = 'disconnected';
+    statusBadge.className =
+      'text-xs px-2 py-0.5 rounded border border-terminal-border text-terminal-muted';
+    demoCards.forEach((card) => {
+      card.classList.add('opacity-40', 'pointer-events-none');
+    });
+    errorMsg.textContent = '';
+    errorMsg.classList.add('hidden');
+  }
+
+  loginForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const username = (document.getElementById('username') as HTMLInputElement).value.trim();
+    const password = (document.getElementById('password') as HTMLInputElement).value;
+
+    if (!username || !password) return;
+
+    connectBtn.disabled = true;
+    connectBtn.textContent = 'connecting...';
+    errorMsg.classList.add('hidden');
+
+    try {
+      await login(username, password);
+      const health = await getHealth();
+      setConnected(JSON.stringify(health));
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'connection failed';
+      errorMsg.textContent = message;
+      errorMsg.classList.remove('hidden');
+    } finally {
+      connectBtn.disabled = false;
+      connectBtn.textContent = 'connect';
+    }
+  });
+
+  disconnectBtn.addEventListener('click', setDisconnected);
+</script>
